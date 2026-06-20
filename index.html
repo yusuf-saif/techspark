@@ -69,7 +69,8 @@
   .spk{background:#FFF8DC;border:2.5px solid #26215C;border-radius:20px;padding:24px 16px;text-align:center;position:relative;transition:transform 0.15s;}
   .spk:hover{transform:translateY(-3px);}
   .spk.star{background:#EEEDFE;border-color:#534AB7;}
-  .spk-av{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:22px;color:#fff;border:2.5px solid #26215C;}
+   .spk-av{width:70px;height:70px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:22px;color:#fff;border:2.5px solid #26215C;overflow:hidden;}
+  .spk-av img{width:100%;height:100%;object-fit:cover;}
   .spk-name{font-family:'Fredoka One',cursive;font-size:15px;color:#26215C;line-height:1.2;margin-bottom:5px;}
   .spk-role{font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;color:#534AB7;line-height:1.3;}
   .star-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#534AB7;color:#fff;font-family:'Fredoka One',cursive;font-size:11px;padding:3px 14px;border-radius:14px;border:2px solid #26215C;white-space:nowrap;}
@@ -108,6 +109,37 @@
   .foot-contact{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:#CECBF6;line-height:2;}
   .foot-copy{font-family:'Nunito',sans-serif;font-size:12px;color:#5F5E5A;margin-top:16px;}
 
+  .spk{cursor:pointer;}
+  .spk-hint{font-size:11px;font-weight:700;color:#534AB7;margin-top:8px;opacity:0;transition:opacity 0.2s;}
+  .spk:hover .spk-hint{opacity:1;}
+
+  .modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(38,33,92,0.5);backdrop-filter:blur(4px);opacity:0;transition:opacity 0.25s ease;pointer-events:none;}
+  .modal.open{opacity:1;pointer-events:auto;}
+  .modal-content{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:32px 28px 28px;position:relative;transform:scale(0.92);transition:transform 0.25s ease;box-shadow:0 12px 40px rgba(38,33,92,0.25);border-top:4px solid #534AB7;}
+  .modal.open .modal-content{transform:scale(1);}
+  .modal-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:28px;cursor:pointer;color:#888;padding:4px 10px;line-height:1;border-radius:8px;transition:background 0.15s,color 0.15s;}
+  .modal-close:hover{background:#EEEDFE;color:#26215C;}
+  .modal-body{display:flex;gap:20px;flex-direction:column;}
+  .modal-img-wrapper{width:100%;display:flex;justify-content:center;}
+  .modal-img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #534AB7;background:#EEEDFE;}
+  .modal-img[src=""],.modal-img:not([src]){display:none;}
+  .modal-img-wrapper .initials-avatar{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:36px;color:#fff;border:3px solid #26215C;flex-shrink:0;}
+  .modal-name{font-family:'Fredoka One',cursive;font-size:22px;color:#26215C;margin-bottom:2px;}
+  .modal-role{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;margin-bottom:12px;}
+  .modal-talk-title{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:#D85A30;margin-bottom:10px;}
+  .modal-synopsis{font-family:'Nunito',sans-serif;font-weight:500;font-size:14px;color:#444441;line-height:1.6;}
+  .modal-bio{font-family:'Nunito',sans-serif;font-weight:500;font-size:13px;color:#26215C;line-height:1.6;padding-top:12px;border-top:1.5px solid #EEEDFE;margin-top:4px;}
+
+  select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.5)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;}
+  select.field option{color:#26215C;background:#fff;}
+  .other-school-wrapper{max-height:0;overflow:hidden;transition:max-height 0.35s ease;margin-bottom:0;}
+  .other-school-wrapper.open{max-height:70px;}
+  .reg-error{color:#ff6b6b;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;text-align:center;margin-top:8px;display:none;}
+  .thank-you-card{background:#F5C400;border:2.5px solid #26215C;border-radius:16px;padding:2rem;text-align:center;display:none;}
+  .thank-you-card h3{font-family:'Fredoka One',cursive;font-size:28px;color:#26215C;margin-bottom:12px;}
+  .thank-you-card p{font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:#26215C;margin-bottom:20px;}
+  .thank-you-btn{font-family:'Fredoka One',cursive;font-size:16px;background:#fff;color:#26215C;border:2.5px solid #26215C;border-radius:12px;padding:12px 28px;cursor:pointer;transition:transform 0.1s;}
+  .thank-you-btn:hover{transform:scale(1.03);}
   @media(max-width:600px){
     .hero-h1{font-size:48px;}
     .hero-sub{font-size:18px;}
@@ -117,6 +149,7 @@
     .sec{padding:3.5rem 1.25rem;}
     .hero{padding:3.5rem 1.25rem;}
     .reg{padding:3.5rem 1.25rem;}
+    .modal-content{border-radius:0;max-width:100%;max-height:100vh;padding:48px 20px 24px;transform:scale(0.95);}
   }
 </style>
 </head>
@@ -205,45 +238,70 @@
     <h2 class="sec-h">Meet the lineup</h2>
     <p class="sec-meta">Innovators, builders & changemakers</p>
     <div class="spk-grid">
-      <div class="spk star">
+      <div class="spk star" data-slug="saifur-rahman-yusuf">
         <div class="star-tag">Keynote</div>
-        <div class="spk-av" style="background:#534AB7;">SY</div>
+        <div class="spk-av"><img src="img7.JPG" alt="Saifur-Rahman Yusuf"></div>
         <div class="spk-name">Saifur-Rahman Yusuf</div>
         <div class="spk-role">Lead Technical Project Manager</div>
+        <div class="spk-hint">View profile →</div>
       </div>
-      <div class="spk">
-        <div class="spk-av" style="background:#D85A30;">OE</div>
+      <div class="spk" data-slug="omotoyosi-edeboh">
+        <div class="spk-av"><img src="img5.jpg" alt="Barr. Omotoyosi Edeboh"></div>
         <div class="spk-name">Barr. Omotoyosi Edeboh</div>
         <div class="spk-role">Executive Director, TMF</div>
+        <div class="spk-hint">View profile →</div>
       </div>
-      <div class="spk">
-        <div class="spk-av" style="background:#1D9E75;">SN</div>
+      <div class="spk" data-slug="sophia-nei">
+        <div class="spk-av"><img src="img1.jpg" alt="Sophia Nei"></div>
         <div class="spk-name">Sophia Nei</div>
         <div class="spk-role">Executive Director, FIGN</div>
+        <div class="spk-hint">View profile →</div>
       </div>
-      <div class="spk">
-        <div class="spk-av" style="background:#7F77DD;">FA</div>
-        <div class="spk-name">Fatima Alhasssan</div>
-        <div class="spk-role">Women TechMakers Ambassador</div>
+      <div class="spk" data-slug="fatima-alhasssan">
+        <div class="spk-av"><img src="img6.jpg" alt="Fatima Alhassan G."></div>
+        <div class="spk-name">Fatima Alhassan G.</div>
+        <div class="spk-role">Eco-system Enabler & Women TechMakers Ambassador</div>
+        <div class="spk-hint">View profile →</div>
       </div>
-      <div class="spk">
-        <div class="spk-av" style="background:#D85A30;">OP</div>
+      <div class="spk" data-slug="ochibry-promise">
+        <div class="spk-av"><img src="img2.jpg" alt="Ochibry Promise Esq."></div>
         <div class="spk-name">Ochibry Promise Esq.</div>
         <div class="spk-role">Legal Practitioner</div>
+        <div class="spk-hint">View profile →</div>
       </div>
-      <div class="spk">
-        <div class="spk-av" style="background:#1D9E75;">QI</div>
+      <div class="spk" data-slug="qahharat-ibrahim">
+        <div class="spk-av"><img src="img4.jpg" alt="Qahharat Ibrahim"></div>
         <div class="spk-name">Qahharat Ibrahim</div>
         <div class="spk-role">QA Engineer</div>
+        <div class="spk-hint">View profile →</div>
       </div>
-      <div class="spk">
-        <div class="spk-av" style="background:#BA7517;">SO</div>
+      <div class="spk" data-slug="susan-odunrinde">
+        <div class="spk-av"><img src="img3.jpg" alt="Susan Odunrinde"></div>
         <div class="spk-name">Susan Odunrinde</div>
         <div class="spk-role">CEO, Cactus Tech</div>
+        <div class="spk-hint">View profile →</div>
       </div>
     </div>
   </div>
 </section>
+
+<div id="speaker-modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close">×</button>
+    <div class="modal-body">
+      <div class="modal-img-wrapper">
+        <img id="modal-speaker-img" src="" alt="Speaker photo" class="modal-img">
+      </div>
+      <div class="modal-info">
+        <h3 id="modal-speaker-name" class="modal-name"></h3>
+        <div id="modal-speaker-role" class="modal-role"></div>
+        <div id="modal-talk-title" class="modal-talk-title"></div>
+        <p id="modal-talk-synopsis" class="modal-synopsis"></p>
+        <div id="modal-speaker-bio" class="modal-bio"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section class="sec" id="tracks" style="background:#fff;">
   <div class="sec-inner">
@@ -279,14 +337,39 @@
     <div class="reg-label">Register</div>
     <h2 class="reg-h">Coming to TechSpark?</h2>
     <p class="reg-sub">Register your interest and we'll be in touch</p>
-    <div class="field-row">
-      <input class="field" type="text" placeholder="First name">
-      <input class="field" type="text" placeholder="School & class">
+    <form id="reg-form">
+      <input class="field" type="text" placeholder="Full Name" id="reg-name" required>
+      <select class="field" id="reg-school" required>
+        <option value="" disabled selected>Select school...</option>
+        <option value="NIGER DELTA SCIENCE SCHOOL">NIGER DELTA SCIENCE SCHOOL</option>
+        <option value="ABUNDANT LIFE SCHOOL">ABUNDANT LIFE SCHOOL</option>
+        <option value="GGSS RUMUEME">GGSS RUMUEME</option>
+        <option value="CSS RUMUEKINI">CSS RUMUEKINI</option>
+        <option value="AFRIMERIC">AFRIMERIC</option>
+        <option value="OLU MODEL SCHOOLS">OLU MODEL SCHOOLS</option>
+        <option value="CSS OKPORO">CSS OKPORO</option>
+        <option value="RANDOLPH">RANDOLPH</option>
+        <option value="EXCELLENT MONTESSORI">EXCELLENT MONTESSORI</option>
+        <option value="Others">Others</option>
+      </select>
+      <div class="other-school-wrapper">
+        <input class="field" type="text" placeholder="Enter your school name" id="reg-other-school">
+      </div>
+      <select class="field" id="reg-role" required>
+        <option value="" disabled selected>Student or teacher?</option>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Other">Other</option>
+      </select>
+      <input class="field" type="tel" placeholder="Phone Number" id="reg-phone" required>
+      <button class="reg-btn" type="submit" id="reg-submit-btn">Register now</button>
+      <div class="reg-error" id="reg-error"></div>
+    </form>
+    <div class="thank-you-card" id="thank-you-card">
+      <h3>You're in! 🎉</h3>
+      <p>See you shortly. Welcome to TechSpark 2026.</p>
+      <button class="thank-you-btn" id="reg-another-btn">Register another person</button>
     </div>
-    <input class="field" type="text" placeholder="Student or teacher?">
-    <input class="field" type="tel" placeholder="WhatsApp number">
-    <button class="reg-btn">Register now</button>
-    <p class="reg-note">Pre-event survey forms (STU-PRE / TCH-PRE) available at registration on the day</p>
   </div>
 </section>
 
@@ -300,5 +383,135 @@
   <div class="foot-copy">&copy; 2026 TalentMakers Foundation. TechSpark Conference.</div>
 </footer>
 
+<script>
+  const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL_HERE";
+  const speakers = [
+    {slug:'saifur-rahman-yusuf',name:'Saifur-Rahman Yusuf',role:'Lead Technical Project Manager',talk:'Keynote: Innovation Begins With You',synopsis:'How finding your unique voice shifts from self-expression for validation to purposeful expression for impact. A practical talk on owning your story and using it to build something bigger than yourself.',initials:'SY',color:'#534AB7',bio:'',img:'img7.JPG'},
+    {slug:'omotoyosi-edeboh',name:'Barr. Omotoyosi Edeboh',role:'Executive Director, TalentMakers Foundation',talk:'Welcome Address',synopsis:'Opening the conference and setting the tone for a day of learning, connection, and possibility for young innovators across Port Harcourt.',initials:'OE',color:'#D85A30',bio:'Oluwatosin Omotoyosi Edeboh, ACIS is a lawyer, Chartered Secretary, and corporate professional with a strong passion for youth empowerment and social impact. She currently serves as the Company Secretary and Legal Adviser at South Atlantic Investment Ltd., where she provides strategic legal and governance support. She is also the Executive Director of TalentMakers Foundation, a nonprofit focused on equipping underprivileged African youth with IT and career development opportunities, and the founder of O\'Virtual Solutions, a growing brand offering virtual assistance and staff training for startups and SMEs. She leverages her legal, leadership, and training expertise to inspire and equip the next generation.',img:'img5.jpg'},
+    {slug:'sophia-nei',name:'Sophia Nei',role:'Executive Director, FIGN',talk:'Session 1: From Ideas to Possibilities',synopsis:'Building the confidence to innovate starts with believing your ideas are worth pursuing. Sophia shares how young people can move from "what if" to "what now."',initials:'SN',color:'#1D9E75',bio:'Sophia Nei is a Port Harcourt-based esports professional, community builder, and founder of the Females in Gaming Network (FIGN), a pan-African gaming and esports community active across 7+ countries. With 9+ years spanning esports operations, game development, frontend engineering, and business development, she currently serves as an Admin Intern at Ingage.gg (UK) and is the co-lead esports speaker for the Garden City Esports series in Port Harcourt, co-organized with the Esports Federation of Nigeria. A passionate advocate for women and girls in gaming, Sophia builds African-grounded models for esports education and runs school programs introducing young people across the continent to careers in the industry. She is also the author of Breaking Into Gaming & Tech Roles.',img:'img1.jpg'},
+    {slug:'fatima-alhasssan',name:'Fatima Alhassan G.',role:'Eco-system Enabler & Women TechMakers Ambassador',talk:'From Curiosity to Creation',synopsis:'How young minds are already shaping tech. Fatima shows students that community, communication, and people skills are not soft — they are the engine behind every great tech product. Your curiosity, your voice, and your network are tools. Use them now, not later.',initials:'FA',color:'#7F77DD',bio:'Fatima Alhassan is a Women Techmakers Ambassador, Community Manager at GDG Gwagwalada and YandyTech Community, and a passionate data enthusiast. She is deeply committed to community building, mentorship, and creating opportunities for people in tech to learn, grow, and thrive. Through her work, Fatima has supported and inspired emerging tech talents, helping them navigate the ecosystem with confidence. Her dedication to empowerment, inclusion, and knowledge-sharing reflects her mission to drive positive change and foster sustainable growth within the technology community',img:'img6.jpg'},
+    {slug:'ochibry-promise',name:'Ochibry Promise Esq.',role:'Legal Practitioner',talk:'The Many Faces of Tech',synopsis:'Careers you never knew existed. Ochibry breaks the myth that tech is only for coders. From tech law, IP protection, and digital rights to policy and compliance — students discover that the legal, human, and ethical side of technology is just as critical and just as career-worthy.',initials:'OP',color:'#D85A30',bio:'Promise Ochibry is where law meets innovation. A legal practitioner with experience across corporate, startup, and technology law, she helps emerging businesses build smart, compliant, and future-ready foundations. With core expertise in business regulation, compliance, intellectual property, and digital governance, Promise advises founders and growing companies on legal structures, contracts, risk, and regulatory frameworks that make innovation sustainable. As a tech legal educator, she is passionate about making the legal side of technology less intimidating and more accessible. Her work sits at the exciting intersection of law, ethics, and digital transformation, helping businesses navigate the rules of today while building for the possibilities of tomorrow.',img:'img2.jpg'},
+    {slug:'qahharat-ibrahim',name:'Qahharat Ibrahim',role:'QA Engineer',talk:'Quality, Technology and the Mindset of Excellence',synopsis:'Qahharat demonstrates how recognizing problems around you can become billion-naira solutions. Students are challenged to see frustrations not as obstacles but as opportunities for impactful technology-driven solutions. The talk emphasizes problem-solving, foresight, and building with excellence.',initials:'QI',color:'#1D9E75',bio:'Qahharat Ibrahim is a Software QA Engineer and Community Manager with experience securing mission-critical systems across fintech, government, and healthcare. Her work focuses on finding issues before users do, in code, in user experience, and in community engagement. She builds automation frameworks, designs test strategies, and creates spaces where users feel heard and valued. Qahharat holds an MSc in Molecular Biology and Genomics with a specialization in Computational Biology. She\'s passionate about quality, clear communication, and building products that actually work for people.',img:'img4.jpg'},
+    {slug:'susan-odunrinde',name:'Susan Odunrinde',role:'CEO, Cactus Tech',talk:'Panel Speaker',synopsis:'Susan brings her experience building a tech company in Nigeria to the panel, speaking to what it really takes to go from student to founder.',initials:'SO',color:'#BA7517',bio:'Susan Odurinde is an IT Consultant, Growth & Partnerships expert, and founder of Cactus Tech, an EdTech dedicated to unlocking African tech talent through education and career development. With a decade of experience in the tech industry, she has worked in various technical roles across multiple countries. Through her work, she has led initiatives that provide free and scholarship-based tech training, structured support for career transitions and IT solutions for schools. Beyond tech, Susan is committed to youth empowerment and nation-building. She leads as Country Director for the LightOut Highschool Initiative, driving social responsibility, education and engagement in schools. Her work bridges education, technology, and social impact to create lasting change.',img:'img3.jpg'}
+  ];
+  const modal=document.getElementById('speaker-modal');
+  const modalImg=document.getElementById('modal-speaker-img');
+  const modalName=document.getElementById('modal-speaker-name');
+  const modalRole=document.getElementById('modal-speaker-role');
+  const modalTalk=document.getElementById('modal-talk-title');
+  const modalSynopsis=document.getElementById('modal-talk-synopsis');
+  const modalBio=document.getElementById('modal-speaker-bio');
+  const closeBtn=document.querySelector('.modal-close');
+  let currentAvatar=null;
+  function getInitialsAvatar(s){
+    const d=document.createElement('div');
+    d.className='initials-avatar';
+    d.style.background=s.color;
+    d.textContent=s.initials;
+    return d;
+  }
+  function openModal(slug){
+    const s=speakers.find(sp=>sp.slug===slug);
+    if(!s)return;
+    modalName.textContent=s.name;
+    modalRole.textContent=s.role;
+    modalTalk.textContent=s.talk;
+    modalSynopsis.textContent=s.synopsis;
+    modalBio.textContent=s.bio;
+    modalBio.style.display=s.bio?'block':'none';
+    modalImg.id='img-'+s.slug;
+    modalImg.alt=s.name;
+    if(currentAvatar&&currentAvatar.parentNode)currentAvatar.parentNode.removeChild(currentAvatar);
+    if(s.img){
+      modalImg.src=s.img;
+    }else{
+      modalImg.src='';
+      currentAvatar=getInitialsAvatar(s);
+      modalImg.parentNode.insertBefore(currentAvatar,modalImg);
+    }
+    modal.classList.remove('open');
+    modal.style.display='flex';
+    requestAnimationFrame(()=>{modal.classList.add('open');});
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    setTimeout(()=>{modal.style.display='none';},350);
+  }
+  document.querySelectorAll('.spk').forEach(el=>{
+    el.addEventListener('click',function(){const slug=this.dataset.slug;if(slug)openModal(slug);});
+  });
+  closeBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===this)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  const regForm = document.getElementById('reg-form');
+  const regSubmitBtn = document.getElementById('reg-submit-btn');
+  const regError = document.getElementById('reg-error');
+  const thankYouCard = document.getElementById('thank-you-card');
+  const regSchool = document.getElementById('reg-school');
+  const otherSchoolWrapper = document.querySelector('.other-school-wrapper');
+  const otherSchoolInput = document.getElementById('reg-other-school');
+  const regAnotherBtn = document.getElementById('reg-another-btn');
+  const regName = document.getElementById('reg-name');
+  const regRole = document.getElementById('reg-role');
+  const regPhone = document.getElementById('reg-phone');
+
+  regSchool.addEventListener('change', function() {
+    otherSchoolWrapper.classList.toggle('open', this.value === 'Others');
+  });
+
+  regForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    regError.style.display = 'none';
+
+    const fullName = regName.value.trim();
+    const school = regSchool.value;
+    const role = regRole.value;
+    const phone = regPhone.value.trim();
+
+    if (!fullName || !school || !role || !phone) {
+      regError.textContent = 'Please fill in all required fields.';
+      regError.style.display = 'block';
+      return;
+    }
+
+    const schoolValue = school === 'Others' ? otherSchoolInput.value.trim() : school;
+
+    regSubmitBtn.disabled = true;
+    regSubmitBtn.textContent = 'Registering...';
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          fullName,
+          school: schoolValue,
+          role,
+          phone
+        })
+      });
+      regForm.style.display = 'none';
+      thankYouCard.style.display = 'block';
+    } catch (err) {
+      regSubmitBtn.disabled = false;
+      regSubmitBtn.textContent = 'Register now';
+      regError.textContent = 'Submission failed. Check connection or call 0708 505 2329.';
+      regError.style.display = 'block';
+    }
+  });
+
+  regAnotherBtn.addEventListener('click', function() {
+    regForm.reset();
+    otherSchoolWrapper.classList.remove('open');
+    regForm.style.display = 'block';
+    thankYouCard.style.display = 'none';
+    regSubmitBtn.disabled = false;
+    regSubmitBtn.textContent = 'Register now';
+    regError.style.display = 'none';
+  });
+</script>
 </body>
 </html>
