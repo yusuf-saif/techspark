@@ -726,7 +726,7 @@ function renderStuPreForm() {
   html += `<div class="form-section-h">About You</div>`;
   html += `<input class="field" type="text" id="stu-pre-name" placeholder="First name (optional)">`;
   html += `<input class="field" type="text" id="stu-pre-school" placeholder="School (optional)">`;
-  html += `<input class="field" type="text" id="stu-pre-class" placeholder="Class / Year (optional)">`;
+  html += `<select class="field" id="stu-pre-class"><option value="" disabled selected>Select your class...</option><option value="JSS 1">JSS 1</option><option value="JSS 2">JSS 2</option><option value="JSS 3">JSS 3</option><option value="SSS 1">SSS 1</option><option value="SSS 2">SSS 2</option><option value="SSS 3">SSS 3</option></select>`;
   html += `<div class="form-section-sub">Gender</div>`;
   html += `<div class="radio-group">`;
   ['Male','Female','Prefer not to say'].forEach((o, i) => {
@@ -795,7 +795,7 @@ async function submitStuPre() {
   err.style.display = 'none';
   const firstName = document.getElementById('stu-pre-name').value.trim();
   const school = document.getElementById('stu-pre-school').value.trim();
-  const classYear = document.getElementById('stu-pre-class').value.trim();
+  const classYear = document.getElementById('stu-pre-class').value;
   const genderEl = document.querySelector('input[name="stu-gender"]:checked');
   const gender = genderEl ? genderEl.value : '';
   const attendedEl = document.querySelector('input[name="stu-attended"]:checked');
