@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey — TechSpark Conference 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:#fff;color:#26215C;}
+
+nav{background:#26215C;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Fredoka One',cursive;font-size:18px;color:#F5C400;text-decoration:none;}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:#CECBF6;text-decoration:none;}
+.nav-links a:hover{color:#F5C400;}
+
+.hero{background:#F5C400;padding:4rem 2rem;position:relative;overflow:hidden;}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(38,33,92,0.12) 1.5px,transparent 1.5px);background-size:24px 24px;}
+.hero-inner{position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center;}
+.hero-eyebrow{font-family:'Fredoka One',cursive;font-size:13px;background:#534AB7;color:#fff;padding:5px 18px;border-radius:30px;display:inline-block;margin-bottom:1rem;}
+.hero-h1{font-family:'Fredoka One',cursive;font-size:58px;line-height:1;color:#26215C;margin-bottom:8px;}
+.hero-sub{font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:#534AB7;}
+
+.sec{padding:3rem 2rem 4rem;}
+.sec-inner{max-width:720px;margin:0 auto;}
+.sec-h{font-family:'Fredoka One',cursive;font-size:28px;color:#26215C;margin-bottom:4px;text-align:center;}
+.sec-sub{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;text-align:center;margin-bottom:2rem;}
+
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:500px;margin:0 auto;}
+.role-card{border:2.5px solid #26215C;border-radius:20px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all 0.2s;background:#fff;}
+.role-card:hover{border-color:#F5C400;transform:translateY(-3px);}
+.role-card.selected{background:#534AB7;border-color:#534AB7;color:#fff;}
+.role-card .icon{font-size:42px;display:block;margin-bottom:10px;}
+.role-card .label{font-family:'Fredoka One',cursive;font-size:20px;}
+
+.btn-primary{font-family:'Fredoka One',cursive;font-size:17px;background:#534AB7;color:#fff;border:3px solid #26215C;border-radius:14px;padding:14px 34px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 0.1s;}
+.btn-primary:hover{transform:scale(1.03);}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.btn-secondary{font-family:'Fredoka One',cursive;font-size:17px;background:#fff;color:#26215C;border:3px solid #26215C;border-radius:14px;padding:14px 34px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 0.1s;}
+.btn-secondary:hover{transform:scale(1.03);}
+.btn-sub-opt{font-family:'Fredoka One',cursive;font-size:15px;background:#EEEDFE;color:#534AB7;border:2.5px solid #534AB7;border-radius:14px;padding:16px 28px;cursor:pointer;transition:all 0.2s;width:100%;}
+.btn-sub-opt:hover{background:#534AB7;color:#fff;}
+.btn-sub-opt.active{background:#534AB7;color:#fff;}
+
+.field{width:100%;background:rgba(255,255,255,0.12);border:2px solid rgba(38,33,92,0.25);border-radius:12px;padding:14px 18px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:#26215C;margin-bottom:12px;outline:none;transition:border-color 0.2s;}
+.field:focus{border-color:#534AB7;}
+.field::placeholder{color:#888780;}
+select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23534AB7' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;}
+select.field option{color:#26215C;background:#fff;}
+textarea.field{resize:vertical;min-height:100px;}
+
+.likert-table{width:100%;border-collapse:collapse;margin-bottom:1.5rem;}
+.likert-table thead th{background:#534AB7;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;padding:10px 8px;text-align:center;border:1px solid rgba(255,255,255,0.15);}
+.likert-table thead th:first-child{text-align:left;padding-left:14px;border-radius:12px 0 0 0;}
+.likert-table thead th:last-child{border-radius:0 12px 0 0;}
+.likert-table tbody tr td{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:12px 6px;text-align:center;border:1px solid #EEEDFE;vertical-align:middle;}
+.likert-table tbody tr td:first-child{text-align:left;padding-left:14px;font-size:14px;color:#26215C;}
+.likert-table tbody tr:nth-child(even){background:#FFF8DC;}
+.likert-table tbody tr:nth-child(odd){background:#fff;}
+.likert-radio{appearance:none;width:22px;height:22px;border:2.5px solid #26215C;border-radius:50%;cursor:pointer;position:relative;transition:all 0.15s;display:inline-block;vertical-align:middle;}
+.likert-radio:checked{border-color:#534AB7;background:#534AB7;box-shadow:inset 0 0 0 5px #fff;}
+
+.check-group{margin-bottom:1.5rem;background:#fff;border:2px solid #EEEDFE;border-radius:14px;padding:1.25rem 1.5rem;}
+.check-group h4{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:#26215C;margin-bottom:12px;}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;}
+.check-item input[type="checkbox"]{appearance:none;width:22px;height:22px;min-width:22px;border:2.5px solid #26215C;border-radius:5px;cursor:pointer;position:relative;transition:all 0.15s;margin-top:1px;}
+.check-item input[type="checkbox"]:checked{border-color:#534AB7;background:#534AB7;}
+.check-item input[type="checkbox"]:checked::after{content:"✓";color:#fff;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+.check-item label{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#26215C;cursor:pointer;line-height:1.4;}
+.other-input-wrapper{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.other-input-wrapper.open{max-height:70px;}
+.other-input-wrapper .field{margin:6px 0 0 32px;}
+
+.radio-group{margin:8px 0 12px;}
+.radio-item{display:flex;align-items:center;gap:10px;padding:6px 0;}
+.radio-item input[type="radio"]{appearance:none;width:22px;height:22px;min-width:22px;border:2.5px solid #26215C;border-radius:50%;cursor:pointer;position:relative;transition:all 0.15s;}
+.radio-item input[type="radio"]:checked{border-color:#534AB7;background:#534AB7;box-shadow:inset 0 0 0 5px #fff;}
+.radio-item label{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#26215C;cursor:pointer;}
+
+.section-card{background:#fff;border:2.5px solid #26215C;border-radius:16px;padding:2rem;margin-bottom:1.5rem;}
+.section-card.info-card{background:#FFF8DC;text-align:center;}
+.section-card.thank-you{background:#F5C400;text-align:center;}
+.section-card.locked{background:#F1EFE8;text-align:center;opacity:0.7;}
+.section-card h3{font-family:'Fredoka One',cursive;font-size:24px;color:#26215C;margin-bottom:10px;}
+.section-card p{font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;color:#26215C;line-height:1.6;margin-bottom:1rem;}
+.section-card .icon{font-size:48px;display:block;margin-bottom:10px;}
+
+.sec-label{font-family:'Fredoka One',cursive;font-size:12px;background:#F5C400;color:#26215C;border:2.5px solid #26215C;border-radius:30px;padding:4px 16px;display:inline-block;margin-bottom:0.75rem;}
+
+.id-box{background:#EEEDFE;border:2.5px solid #534AB7;border-radius:16px;padding:2rem;text-align:center;margin-bottom:1.5rem;}
+.id-box .id-label{font-family:'Fredoka One',cursive;font-size:16px;color:#534AB7;margin-bottom:4px;}
+.id-box .id-value{font-family:'Fredoka One',cursive;font-size:48px;color:#534AB7;margin-bottom:6px;letter-spacing:2px;}
+.id-box .id-note{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;}
+
+.id-badge{display:inline-block;background:#534AB7;color:#fff;font-family:'Fredoka One',cursive;font-size:14px;padding:4px 16px;border-radius:20px;margin-bottom:1rem;}
+
+.progress{display:flex;gap:10px;justify-content:center;margin-bottom:1.5rem;}
+.progress .step{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;background:#EEEDFE;color:#534AB7;padding:6px 16px;border-radius:20px;border:2px solid #534AB7;}
+.progress .step.active{background:#534AB7;color:#fff;}
+
+.survey-content{display:none;}
+.survey-content.active{display:block;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:1.5rem;}
+.btn-row .btn-primary,.btn-row .btn-secondary{text-align:center;}
+
+.collapse-toggle{background:none;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:#534AB7;cursor:pointer;padding:8px 0;display:flex;align-items:center;gap:6px;}
+.collapse-toggle i{transition:transform 0.25s;}
+.collapse-toggle.open i{transform:rotate(180deg);}
+.collapse-content{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.collapse-content.open{max-height:500px;}
+.collapse-inner{padding-top:12px;}
+
+.form-section-h{font-family:'Fredoka One',cursive;font-size:20px;color:#26215C;margin:1.5rem 0 0.5rem;}
+.form-section-sub{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:#534AB7;margin-bottom:1rem;}
+.star-rating{display:flex;gap:6px;justify-content:center;margin:1rem 0;}
+.star-rating .star{font-size:36px;cursor:pointer;color:#ccc;transition:color 0.15s;}
+.star-rating .star.filled{color:#F5C400;}
+.star-labels{display:flex;justify-content:space-between;max-width:340px;margin:0 auto 1rem;}
+.star-labels span{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;color:#534AB7;text-align:center;}
+
+footer{background:#26215C;padding:3rem 2rem;text-align:center;border-top:4px solid #534AB7;}
+.foot-name{font-family:'Fredoka One',cursive;font-size:24px;color:#F5C400;margin-bottom:6px;}
+.foot-tag{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:#7F77DD;margin-bottom:14px;}
+.foot-contact{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:#CECBF6;line-height:2;}
+.foot-copy{font-family:'Nunito',sans-serif;font-size:12px;color:#5F5E5A;margin-top:16px;}
+
+@media(max-width:600px){
+  .hero-h1{font-size:36px;}
+  .hero{padding:3rem 1.25rem;}
+  .sec{padding:2.5rem 1.25rem;}
+  .nav-links{gap:12px;}
+  .nav-links a{font-size:12px;}
+  .role-cards{grid-template-columns:1fr;max-width:280px;}
+  .section-card{padding:1.5rem;}
+  .likert-table thead th{font-size:11px;padding:8px 4px;}
+  .likert-table tbody tr td{font-size:12px;padding:8px 4px;}
+  .likert-table tbody tr td:first-child{font-size:13px;}
+  .id-box .id-value{font-size:32px;}
+  .btn-row{flex-direction:column;}
+  .btn-row .btn-primary,.btn-row .btn-secondary{width:100%;text-align:center;}
+}
+
+@media(max-width:480px){
+  .likert-table{display:block;}
+  .likert-table thead{display:none;}
+  .likert-table tbody,.likert-table tbody tr{display:block;}
+  .likert-table tbody tr{background:#fff;border:2.5px solid #26215C;border-radius:16px;padding:1.25rem;margin-bottom:14px;}
+  .likert-table tbody tr:nth-child(even){background:#FFF8DC;}
+  .likert-table tbody tr td{display:flex;align-items:center;justify-content:space-between;border:none;padding:3px 0;text-align:left;}
+  .likert-table tbody tr td:first-child{font-weight:800;font-size:14px;margin-bottom:8px;padding-left:0;}
+  .likert-table tbody tr td .likert-radio{display:inline-block;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">TechSpark 2026</a>
+  <div class="nav-links">
+    <a href="index.html#programme">Programme</a>
+    <a href="index.html#speakers">Speakers</a>
+    <a href="index.html#tracks">Tracks</a>
+    <a href="index.html">Back to main site</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">TechSpark 2026</div>
+    <h1 class="hero-h1">Survey</h1>
+    <p class="hero-sub">TechSpark Conference 2026 &middot; Saturday 20 June</p>
+  </div>
+</section>
+
+<section class="sec" id="role-select">
+  <div class="sec-inner">
+    <h2 class="sec-h">Who are you?</h2>
+    <p class="sec-sub">Select your role to begin the survey</p>
+    <div class="role-cards">
+      <div class="role-card" data-role="student">
+        <span class="icon">🎒</span>
+        <span class="label">Student</span>
+      </div>
+      <div class="role-card" data-role="teacher">
+        <span class="icon">👩‍🏫</span>
+        <span class="label">Teacher</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="survey-area">
+  <div class="sec-inner">
+    <div id="survey-content" class="survey-content"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-name">TalentMakers Foundation</div>
+  <div class="foot-tag">Where talent meets opportunity</div>
+  <div class="foot-contact">
+    hello@talentmakers.org &nbsp;·&nbsp; 0708 505 2329<br>
+    talentmakers.org
+  </div>
+  <div class="foot-copy">&copy; 2026 TalentMakers Foundation. TechSpark Conference.</div>
+</footer>
+
+<script>
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPMfRNTf75lFB9ZNGhgdstiun2mqy1HyrGbHqr9siKnuwJcg8kaNKc6-1mmzGU1BvD/exec";
+
+// ---- DATA ----
+const LIKERT_STATEMENTS = [
+  "I regularly use digital tools in my teaching.",
+  "I feel confident to guide students toward tech career pathways.",
+  "I have enough resources to introduce tech topics in my classroom.",
+  "I actively encourage students to explore digital skills outside school.",
+  "I know of programmes or resources I can refer interested students to."
+];
+
+const CHALLENGES = [
+  "Lack of devices or internet in school",
+  "I haven't been trained on how to do it",
+  "It's not in the school curriculum",
+  "Not enough time in the timetable",
+  "I'm not confident enough in this area",
+  "Student interest seems low",
+  "Limited support from school leadership"
+];
+
+const SUPPORT = [
+  "Teacher training workshops on tech",
+  "Ready-made lesson materials I can use",
+  "A network of other teachers doing this",
+  "Devices / equipment for my classroom",
+  "Guest speakers for my students",
+  "Funding or sponsorship for tech activities"
+];
+
+const NEXT_ACTIONS = [
+  "Try at least one new digital tool in my classroom this term",
+  "Speak to my students about tech career paths",
+  "Share what I learned with other teachers at my school",
+  "Look for resources to bring more tech into my lessons",
+  "Actively encourage at least one student to pursue a tech skill",
+  "Bring more students to TechSpark next year"
+];
+
+const STU_LIKERT = [
+  "I know what kinds of jobs exist in tech beyond just coding.",
+  "I believe I am capable of learning a digital or tech skill.",
+  "I can picture myself having a career in tech or innovation.",
+  "I know where to start if I wanted to learn something in tech today.",
+  "Someone from my background can succeed in the tech industry."
+];
+
+const TECH_INTERESTS = [
+  "Coding / App Building","Design & Creativity","AI & Data",
+  "Business & Entrepreneurship","Cybersecurity","Robotics / Hardware",
+  "Gaming / Animation","Not sure yet"
+];
+
+const BARRIERS = [
+  "I don't have a computer, phone or internet",
+  "I don't know where to start","I have no one to guide me",
+  "It costs money I don't have","It's not taught at my school",
+  "I'm not sure tech is for me"
+];
+
+const BEST_SESSIONS = [
+  "Keynote — Yusuf","Session 1 — Sophia","Session 2 — Fatima",
+  "Session 3 — Ochibry","Session 4 — Qahharat",
+  "Panel Session 1","Panel Session 2","Breakout Session",
+  "Games / Energizer"
+];
+
+const BREAKOUT_TRACKS = [
+  "Track A — Build & Pitch","Track B — Crack the Code",
+  "Track C — Brand Yourself","I did not attend a breakout"
+];
+
+const STU_NEXT_ACTIONS = [
+  "Start a free online course or tutorial",
+  "Look for tech learning resources online",
+  "Talk to a parent, teacher or mentor about a tech path",
+  "Join a TalentMakers programme or community",
+  "Teach a friend or sibling something I learned today",
+  "Practise a tech skill on my own"
+];
+
+const LIKERT_LABELS = ["Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"];
+const LIKERT_SHORT = ["SD","D","N","A","SA"];
+
+// ---- STATE ----
+let role = null;
+let step = "select";
+let respondentId = null;
+
+// ---- DOM REFS ----
+const roleCards = document.querySelectorAll('.role-card');
+const content = document.getElementById('survey-content');
+const roleSection = document.getElementById('role-select');
+
+// ---- ROLE SELECTION ----
+roleCards.forEach(c => {
+  c.addEventListener('click', () => {
+    roleCards.forEach(r => r.classList.remove('selected'));
+    c.classList.add('selected');
+    role = c.dataset.role;
+    render();
+  });
+});
+
+// ---- RENDER ENGINE ----
+function render() {
+  if (role === 'student') renderStudentMenu();
+  else if (role === 'teacher') renderTeacherMenu();
+  else content.innerHTML = '';
+}
+
+function renderStudentMenu() {
+  step = 'student-menu';
+  content.className = 'survey-content active';
+  content.innerHTML = `
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div class="sec-label">Student Survey</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:24px;color:#26215C;margin-bottom:8px;">Choose a survey</h3>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;margin-bottom:1.5rem;">Complete both forms — one before and one after the event</p>
+      <button class="btn-primary" onclick="startStuPreEvent()" style="margin-bottom:12px;width:100%;max-width:340px;">Pre-Event Survey</button>
+      <br>
+      <button class="btn-secondary" onclick="startStuPostEvent()" style="width:100%;max-width:340px;">Post-Event Survey</button>
+    </div>`;
+}
+
+function renderTeacherMenu() {
+  step = 'teacher-menu';
+  content.className = 'survey-content active';
+  content.innerHTML = `
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div class="sec-label">Teacher Survey</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:24px;color:#26215C;margin-bottom:8px;">Choose a survey</h3>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;margin-bottom:1.5rem;">Complete both forms — one before and one after the event</p>
+      <button class="btn-primary" onclick="startPreEvent()" style="margin-bottom:12px;width:100%;max-width:340px;">Pre-Event Survey</button>
+      <br>
+      <button class="btn-secondary" onclick="startPostEvent()" style="width:100%;max-width:340px;">Post-Event Survey</button>
+    </div>`;
+}
+
+// ---- PRE-EVENT ----
+function startPreEvent() {
+  step = 'tch-pre-id';
+  generateId();
+  content.className = 'survey-content active';
+  content.innerHTML = `
+    <div class="progress"><div class="step active">Step 1 of 2</div><div class="step">Step 2 of 2</div></div>
+    <div class="section-card" style="text-align:center;">
+      <h3>Pre-Event Survey</h3>
+      <p style="margin-bottom:1.5rem;">Please complete before the event begins at 10:00 AM</p>
+      <div class="id-box">
+        <div class="id-label">Your Respondent ID</div>
+        <div class="id-value">${respondentId}</div>
+        <div class="id-note">Write this number down or take a screenshot. You will need it for the Post-Event survey.</div>
+      </div>
+      <button class="btn-primary" onclick="renderPreForm()">Start Pre-Event Survey &rarr;</button>
+    </div>`;
+}
+
+function generateId() {
+  let last = parseInt(localStorage.getItem('tch_last_id') || '0', 10);
+  last = Math.min(last + 1, 100);
+  localStorage.setItem('tch_last_id', last);
+  respondentId = 'TCH-' + String(last).padStart(3, '0');
+}
+
+function renderPreForm() {
+  step = 'tch-pre-form';
+  content.className = 'survey-content active';
+  let html = `<div class="progress"><div class="step">Step 1 of 2</div><div class="step active">Step 2 of 2</div></div>`;
+  html += `<span class="id-badge">${respondentId}</span>`;
+
+  // Info section
+  html += `<div class="form-section-h">Your Information</div>`;
+  html += `<input class="field" type="text" id="pre-name" placeholder="Full name (optional)">`;
+  html += `<input class="field" type="text" id="pre-school" placeholder="School">`;
+  html += `<input class="field" type="text" id="pre-subjects" placeholder="Subject(s) taught">`;
+  html += `<div class="form-section-sub">Years teaching</div>`;
+  html += `<div class="radio-group" id="pre-years">`;
+  ['0-2','3-5','6-10','11+'].forEach(y => {
+    html += `<div class="radio-item"><input type="radio" name="pre-years" value="${y}" id="pre-y-${y}"><label for="pre-y-${y}">${y}</label></div>`;
+  });
+  html += `</div>`;
+
+  // Section A
+  html += `<div class="form-section-h">Section A</div>`;
+  html += `<div class="form-section-sub">Rate each statement from 1 (Strongly Disagree) to 5 (Strongly Agree)</div>`;
+  html += buildLikertTable('pre-a', LIKERT_STATEMENTS);
+
+  // Section B - Q1 Challenges
+  html += `<div class="form-section-h">Section B</div>`;
+  html += `<div class="form-section-sub">Tick all that apply</div>`;
+  html += `<div class="check-group"><h4>Biggest challenge bringing tech into teaching:</h4>`;
+  html += buildCheckboxes('pre-challenge', CHALLENGES, true);
+  html += `</div>`;
+
+  // Section B - Q2 Support
+  html += `<div class="check-group"><h4>What support would help most:</h4>`;
+  html += buildCheckboxes('pre-support', SUPPORT, true);
+  html += `</div>`;
+
+  // Section C
+  html += `<div class="form-section-h">Section C</div>`;
+  html += `<div class="form-section-sub">What do you hope to take away from today's teacher breakout session?</div>`;
+  html += `<textarea class="field" id="pre-hope" placeholder="Write your answer here..." style="min-height:100px;"></textarea>`;
+
+  html += `<div class="btn-row"><button class="btn-primary" onclick="submitPre()">Submit Pre-Event Survey</button></div>`;
+  html += `<div id="pre-error" style="color:#ff6b6b;font-weight:700;font-size:13px;text-align:center;margin-top:10px;display:none;"></div>`;
+
+  content.innerHTML = html;
+  attachOtherToggles();
+}
+
+function buildLikertTable(prefix, statements) {
+  let html = `<table class="likert-table"><thead><tr><th></th>`;
+  LIKERT_SHORT.forEach(l => html += `<th>${l}</th>`);
+  html += `</tr></thead><tbody>`;
+  statements.forEach((s, i) => {
+    html += `<tr><td>${i+1}. ${s}</td>`;
+    for (let v = 1; v <= 5; v++) {
+      html += `<td><input type="radio" name="${prefix}-${i}" value="${v}" class="likert-radio" required></td>`;
+    }
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  return html;
+}
+
+function buildCheckboxes(prefix, items, hasOther) {
+  let html = '';
+  items.forEach((item, i) => {
+    const id = `${prefix}-${i}`;
+    html += `<div class="check-item"><input type="checkbox" id="${id}" value="${item}"><label for="${id}">${item}</label></div>`;
+  });
+  if (hasOther) {
+    const oid = `${prefix}-other`;
+    html += `<div class="check-item"><input type="checkbox" id="${oid}" value="__other" data-other="true"><label for="${oid}">Other</label></div>`;
+    html += `<div class="other-input-wrapper" id="${oid}-wrapper"><input class="field" type="text" placeholder="Please specify..." id="${oid}-input"></div>`;
+  }
+  return html;
+}
+
+function getCheckedValues(prefix) {
+  const vals = [];
+  document.querySelectorAll(`input[type="checkbox"][id^="${prefix}"]`).forEach(cb => {
+    if (cb.checked) {
+      if (cb.dataset.other === 'true') {
+        const inp = document.getElementById(cb.id + '-input');
+        if (inp && inp.value.trim()) vals.push(inp.value.trim());
+      } else {
+        vals.push(cb.value);
+      }
+    }
+  });
+  return vals.length ? JSON.stringify(vals) : '';
+}
+
+function getLikertValues(prefix) {
+  const vals = {};
+  for (let i = 0; i < LIKERT_STATEMENTS.length; i++) {
+    const sel = document.querySelector(`input[name="${prefix}-${i}"]:checked`);
+    vals[`a${i+1}`] = sel ? sel.value : '';
+  }
+  return vals;
+}
+
+async function submitPre() {
+  const err = document.getElementById('pre-error');
+  err.style.display = 'none';
+  const fullName = document.getElementById('pre-name').value.trim();
+  const school = document.getElementById('pre-school').value.trim();
+  const subjects = document.getElementById('pre-subjects').value.trim();
+  const yearsEl = document.querySelector('input[name="pre-years"]:checked');
+  const yearsTeaching = yearsEl ? yearsEl.value : '';
+  const likert = getLikertValues('pre-a');
+  const challenges = getCheckedValues('pre-challenge');
+  const support = getCheckedValues('pre-support');
+  const hope = document.getElementById('pre-hope').value.trim();
+
+  if (!school || !yearsTeaching) {
+    err.textContent = 'Please fill in the required fields (School, Years teaching).';
+    err.style.display = 'block';
+    return;
+  }
+
+  const btn = document.querySelector('#survey-content .btn-primary');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        formType: 'tch-pre', timestamp: new Date().toISOString(),
+        respondentId, fullName, school, subjects, yearsTeaching,
+        ...likert, challenges, support, hope
+      })
+    });
+    content.innerHTML = `
+      <div class="section-card thank-you">
+        <span class="icon" style="font-size:48px;">✅</span>
+        <h3>Submitted!</h3>
+        <p>Your pre-event responses are saved. Enjoy TechSpark! Come back after 12:00 PM for the post-event survey.</p>
+        <button class="btn-secondary" onclick="resetAll()">Back to start</button>
+      </div>`;
+    step = 'tch-pre-thanks';
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Submit Pre-Event Survey';
+    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.style.display = 'block';
+  }
+}
+
+// ---- POST-EVENT ----
+function startPostEvent() {
+  const now = new Date();
+  const watTime = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lagos'}));
+  const unlocked = watTime.getHours() >= 12;
+
+  if (!unlocked) {
+    step = 'tch-post-locked';
+    content.className = 'survey-content active';
+    content.innerHTML = `
+      <div class="section-card locked">
+        <span class="icon">🔒</span>
+        <h3>Opens at 12:00 PM</h3>
+        <p>The post-event survey unlocks at 12:00 PM WAT. Please complete your pre-event survey first.</p>
+      </div>`;
+    return;
+  }
+
+  step = 'tch-post-id';
+  content.className = 'survey-content active';
+  content.innerHTML = `
+    <div style="text-align:center;max-width:400px;margin:0 auto;">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:22px;color:#26215C;margin-bottom:12px;">Enter Your Respondent ID</h3>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;margin-bottom:1.5rem;">Use the same ID from your pre-event survey</p>
+      <input class="field" type="text" id="post-id-input" placeholder="TCH-001" pattern="TCH-\\d{3}" style="text-align:center;font-family:'Fredoka One',cursive;font-size:24px;letter-spacing:2px;">
+      <div id="post-id-error" style="color:#ff6b6b;font-weight:700;font-size:13px;display:none;margin-bottom:10px;"></div>
+      <button class="btn-primary" onclick="verifyPostId()">Continue &rarr;</button>
+    </div>`;
+}
+
+function verifyPostId() {
+  const inp = document.getElementById('post-id-input');
+  const err = document.getElementById('post-id-error');
+  const val = inp.value.trim();
+  if (!/^TCH-\d{3}$/.test(val)) {
+    err.textContent = 'Please enter a valid ID (e.g. TCH-001).';
+    err.style.display = 'block';
+    return;
+  }
+  respondentId = val;
+  renderPostForm();
+}
+
+function renderPostForm() {
+  step = 'tch-post-form';
+  content.className = 'survey-content active';
+  let html = `<div class="progress"><div class="step active">Step 1 of 2</div><div class="step">Step 2 of 2</div></div>`;
+  html += `<span class="id-badge">${respondentId}</span>`;
+
+  // Section A - same Likert
+  html += `<div class="form-section-h">Section A</div>`;
+  html += `<div class="form-section-sub">Rate each statement from 1 (Strongly Disagree) to 5 (Strongly Agree)</div>`;
+  html += buildLikertTable('post-a', LIKERT_STATEMENTS);
+
+  // Section B
+  html += `<div class="form-section-h">Section B</div>`;
+  html += `<div class="form-section-sub">Did the teacher breakout session meet your expectations?</div>`;
+  html += `<div class="radio-group" id="post-expectations">`;
+  ['Exceeded expectations','Met expectations','Partially met expectations','Did not meet expectations'].forEach((opt, i) => {
+    const id = `post-exp-${i}`;
+    html += `<div class="radio-item"><input type="radio" name="post-expectations" value="${opt}" id="${id}"><label for="${id}">${opt}</label></div>`;
+  });
+  html += `</div>`;
+  html += `<div class="form-section-sub" style="margin-top:1rem;">What was the most valuable thing you learned or took from today?</div>`;
+  html += `<textarea class="field" id="post-valuable" placeholder="Write your answer here..." style="min-height:100px;"></textarea>`;
+
+  // Section C
+  html += `<div class="form-section-h">Section C</div>`;
+  html += `<div class="form-section-sub">Tick all that apply &mdash; What do you plan to do next?</div>`;
+  html += `<div class="check-group">`;
+  html += buildCheckboxes('post-action', NEXT_ACTIONS, true);
+  html += `<div class="check-item"><input type="checkbox" id="post-action-none" value="None of these yet"><label for="post-action-none">None of these yet</label></div>`;
+  html += `</div>`;
+
+  html += `<div class="form-section-sub">How likely are you to recommend TechSpark to other teachers?</div>`;
+  html += `<div class="radio-group" id="post-recommend">`;
+  ['Definitely will recommend','Probably will recommend','Not sure','Probably will not recommend','Definitely will not recommend'].forEach((opt, i) => {
+    const id = `post-rec-${i}`;
+    html += `<div class="radio-item"><input type="radio" name="post-recommend" value="${opt}" id="${id}"><label for="${id}">${opt}</label></div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="form-section-sub">What would make TechSpark even more useful for teachers next year?</div>`;
+  html += `<textarea class="field" id="post-improve" placeholder="Write your answer here..." style="min-height:80px;"></textarea>`;
+
+  // Network opt-in (collapsible)
+  html += `<div style="margin:1.5rem 0;">
+    <button class="collapse-toggle" id="network-toggle" onclick="toggleNetwork()"><i class="ti ti-chevron-down"></i> Join the TalentMakers Teacher Network (optional)</button>
+    <div class="collapse-content" id="network-content">
+      <div class="collapse-inner">
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:#534AB7;margin-bottom:12px;">We'll send you resources, workshop invites and early access to future TechSpark events. You can ask us to remove your details at any time.</p>
+        <input class="field" type="text" id="post-net-name" placeholder="Full name">
+        <input class="field" type="tel" id="post-net-phone" placeholder="WhatsApp / Phone number">
+        <input class="field" type="text" id="post-net-school" placeholder="School & Subject">
+      </div>
+    </div>
+  </div>`;
+
+  html += `<div class="btn-row"><button class="btn-primary" onclick="submitPost()">Submit Post-Event Survey</button></div>`;
+  html += `<div id="post-error" style="color:#ff6b6b;font-weight:700;font-size:13px;text-align:center;margin-top:10px;display:none;"></div>`;
+
+  content.innerHTML = html;
+  attachOtherToggles();
+}
+
+function toggleNetwork() {
+  const content = document.getElementById('network-content');
+  const toggle = document.getElementById('network-toggle');
+  content.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+async function submitPost() {
+  const err = document.getElementById('post-error');
+  err.style.display = 'none';
+  const likert = getLikertValues('post-a');
+  const expectations = document.querySelector('input[name="post-expectations"]:checked');
+  const mostValuable = document.getElementById('post-valuable').value.trim();
+  const nextActions = getCheckedValues('post-action');
+  const recommend = document.querySelector('input[name="post-recommend"]:checked');
+  const improvement = document.getElementById('post-improve').value.trim();
+  const networkName = document.getElementById('post-net-name')?.value.trim() || '';
+  const networkPhone = document.getElementById('post-net-phone')?.value.trim() || '';
+  const networkSchool = document.getElementById('post-net-school')?.value.trim() || '';
+
+  if (!expectations || !recommend) {
+    err.textContent = 'Please answer all required questions.';
+    err.style.display = 'block';
+    return;
+  }
+
+  const btn = document.querySelector('#survey-content .btn-primary');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        formType: 'tch-post', timestamp: new Date().toISOString(),
+        respondentId, ...likert,
+        expectations: expectations.value, mostValuable, nextActions,
+        recommend: recommend.value, improvement,
+        networkName, networkPhone, networkSchool
+      })
+    });
+    content.innerHTML = `
+      <div class="section-card thank-you">
+        <span class="icon" style="font-size:48px;">🎉</span>
+        <h3>Thank you!</h3>
+        <p>Your feedback helps us make TechSpark better every year. Safe travels home!</p>
+        <button class="btn-secondary" onclick="resetAll()">Back to start</button>
+      </div>`;
+    step = 'tch-post-thanks';
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Submit Post-Event Survey';
+    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.style.display = 'block';
+  }
+}
+
+// ---- STUDENT PRE-EVENT ----
+function startStuPreEvent() {
+  step = 'stu-pre-id';
+  generateStuId();
+  content.className = 'survey-content active';
+  content.innerHTML = `
+    <div class="progress"><div class="step active">Step 1 of 2</div><div class="step">Step 2 of 2</div></div>
+    <div class="section-card" style="text-align:center;">
+      <h3>Pre-Event Survey</h3>
+      <p style="margin-bottom:1.5rem;">Please complete before the event begins at 10:00 AM</p>
+      <div class="id-box">
+        <div class="id-label">Your Respondent ID</div>
+        <div class="id-value">${respondentId}</div>
+        <div class="id-note">Screenshot this or remember it. You will need it for the Post-Event survey at 12:00 PM.</div>
+      </div>
+      <button class="btn-primary" onclick="renderStuPreForm()">Start Pre-Event Survey &rarr;</button>
+    </div>`;
+}
+
+function generateStuId() {
+  let last = parseInt(localStorage.getItem('stu_last_id') || '0', 10);
+  last = Math.min(last + 1, 999);
+  localStorage.setItem('stu_last_id', last);
+  respondentId = 'STU-' + String(last).padStart(3, '0');
+}
+
+function renderStuPreForm() {
+  step = 'stu-pre-form';
+  content.className = 'survey-content active';
+  let html = `<div class="progress"><div class="step">Step 1 of 2</div><div class="step active">Step 2 of 2</div></div>`;
+  html += `<span class="id-badge">${respondentId}</span>`;
+
+  html += `<div class="form-section-h">About You</div>`;
+  html += `<input class="field" type="text" id="stu-pre-name" placeholder="First name (optional)">`;
+  html += `<input class="field" type="text" id="stu-pre-school" placeholder="School (optional)">`;
+  html += `<input class="field" type="text" id="stu-pre-class" placeholder="Class / Year (optional)">`;
+  html += `<div class="form-section-sub">Gender</div>`;
+  html += `<div class="radio-group">`;
+  ['Male','Female','Prefer not to say'].forEach((o, i) => {
+    html += `<div class="radio-item"><input type="radio" name="stu-gender" value="${o}" id="stu-g-${i}"><label for="stu-g-${i}">${o}</label></div>`;
+  });
+  html += `</div>`;
+  html += `<div class="form-section-sub">Have you been to a TalentMakers event before?</div>`;
+  html += `<div class="radio-group">`;
+  ['Yes','No'].forEach((o, i) => {
+    html += `<div class="radio-item"><input type="radio" name="stu-attended" value="${o}" id="stu-a-${i}"><label for="stu-a-${i}">${o}</label></div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="form-section-h">Section A</div>`;
+  html += `<div class="form-section-sub">HOW I FEEL RIGHT NOW (before today begins)</div>`;
+  html += buildLikertTable('stu-pre-a', STU_LIKERT);
+
+  html += `<div class="form-section-h">Section B</div>`;
+  html += `<div class="form-section-sub">Which area of tech interests you most? (tick ONE)</div>`;
+  html += buildRadioGroup('stu-interest', TECH_INTERESTS, true);
+  html += `<div class="form-section-sub">What is stopping you from learning tech? (tick ALL that apply)</div>`;
+  html += `<div class="check-group" id="stu-barriers-group">`;
+  BARRIERS.forEach((item, i) => {
+    const id = `stu-barrier-${i}`;
+    html += `<div class="check-item"><input type="checkbox" id="${id}" value="${item}" class="stu-barrier-opt"><label for="${id}">${item}</label></div>`;
+  });
+  html += `<div class="check-item"><input type="checkbox" id="stu-barrier-other" value="__other" data-other="true"><label for="stu-barrier-other">Other</label></div>`;
+  html += `<div class="other-input-wrapper" id="stu-barrier-other-wrapper"><input class="field" type="text" placeholder="Please specify..." id="stu-barrier-other-input"></div>`;
+  html += `<div class="check-item" style="border-top:2px solid #EEEDFE;padding-top:12px;margin-top:8px;"><input type="checkbox" id="stu-barrier-none" value="Nothing is stopping me" data-none="true"><label for="stu-barrier-none"><strong>Nothing is stopping me</strong></label></div>`;
+  html += `</div>`;
+
+  html += `<div class="form-section-h">Section C</div>`;
+  html += `<div class="form-section-sub">What is ONE thing you are hoping to get from today?</div>`;
+  html += `<textarea class="field" id="stu-pre-hope" placeholder="Write your answer here..." style="min-height:80px;"></textarea>`;
+
+  html += `<div class="btn-row"><button class="btn-primary" onclick="submitStuPre()">Submit Pre-Event Survey</button></div>`;
+  html += `<div id="stu-pre-error" style="color:#ff6b6b;font-weight:700;font-size:13px;text-align:center;margin-top:10px;display:none;"></div>`;
+
+  content.innerHTML = html;
+  attachOtherToggles();
+  attachBarrierNoneToggle();
+}
+
+function attachBarrierNoneToggle() {
+  const noneCb = document.getElementById('stu-barrier-none');
+  if (!noneCb) return;
+  noneCb.addEventListener('change', function() {
+    const others = document.querySelectorAll('.stu-barrier-opt, #stu-barrier-other');
+    others.forEach(cb => {
+      if (this.checked) {
+        cb.checked = false;
+        cb.disabled = true;
+        if (cb.id === 'stu-barrier-other') {
+          const wrapper = document.getElementById('stu-barrier-other-wrapper');
+          if (wrapper) wrapper.classList.remove('open');
+        }
+      } else {
+        cb.disabled = false;
+      }
+    });
+  });
+}
+
+async function submitStuPre() {
+  const err = document.getElementById('stu-pre-error');
+  err.style.display = 'none';
+  const firstName = document.getElementById('stu-pre-name').value.trim();
+  const school = document.getElementById('stu-pre-school').value.trim();
+  const classYear = document.getElementById('stu-pre-class').value.trim();
+  const genderEl = document.querySelector('input[name="stu-gender"]:checked');
+  const gender = genderEl ? genderEl.value : '';
+  const attendedEl = document.querySelector('input[name="stu-attended"]:checked');
+  const attendedBefore = attendedEl ? attendedEl.value : '';
+  const likert = getLikertValues('stu-pre-a');
+  const interestEl = document.querySelector('input[name="stu-interest"]:checked');
+  let techInterest = '';
+  if (interestEl) {
+    techInterest = interestEl.dataset.other === 'true'
+      ? (document.getElementById('stu-interest-other-input')?.value.trim() || interestEl.value)
+      : interestEl.value;
+  }
+  const barrierCbs = document.querySelectorAll('#stu-barriers-group input[type="checkbox"]:checked:not([data-none="true"])');
+  const barriers = [];
+  barrierCbs.forEach(cb => {
+    if (cb.dataset.other === 'true') {
+      const inp = document.getElementById('stu-barrier-other-input');
+      if (inp && inp.value.trim()) barriers.push(inp.value.trim());
+    } else {
+      barriers.push(cb.value);
+    }
+  });
+  const hope = document.getElementById('stu-pre-hope').value.trim();
+
+  const btn = document.querySelector('#survey-content .btn-primary');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        formType: 'stu-pre', timestamp: new Date().toISOString(),
+        respondentId, firstName, school, classYear, gender, attendedBefore,
+        ...likert, techInterest,
+        barriers: barriers.length ? JSON.stringify(barriers) : '',
+        hope
+      })
+    });
+    content.innerHTML = `
+      <div class="section-card thank-you" style="background:#F5C400;">
+        <span class="icon" style="font-size:48px;">✓</span>
+        <h3>You're all set!</h3>
+        <p>Your pre-event responses are saved. Enjoy TechSpark! Come back at 12:00 PM for the post-event survey.</p>
+        <button class="btn-secondary" onclick="resetAll()">Back to start</button>
+      </div>`;
+    step = 'stu-pre-thanks';
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Submit Pre-Event Survey';
+    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.style.display = 'block';
+  }
+}
+
+// ---- STUDENT POST-EVENT ----
+function startStuPostEvent() {
+  const now = new Date();
+  const watTime = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lagos'}));
+  const unlocked = watTime.getHours() >= 12;
+
+  if (!unlocked) {
+    step = 'stu-post-locked';
+    content.className = 'survey-content active';
+    content.innerHTML = `
+      <div class="section-card locked">
+        <span class="icon">🔒</span>
+        <h3>Opens at 12:00 PM</h3>
+        <p>The post-event survey unlocks at 12:00 PM. Please complete your pre-event survey first.</p>
+      </div>`;
+    return;
+  }
+
+  step = 'stu-post-id';
+  content.className = 'survey-content active';
+  content.innerHTML = `
+    <div style="text-align:center;max-width:400px;margin:0 auto;">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:22px;color:#26215C;margin-bottom:12px;">Enter Your Respondent ID</h3>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:#534AB7;margin-bottom:1.5rem;">Use the same ID from your pre-event survey</p>
+      <input class="field" type="text" id="stu-post-id-input" placeholder="STU-001" style="text-align:center;font-family:'Fredoka One',cursive;font-size:24px;letter-spacing:2px;">
+      <div id="stu-post-id-error" style="color:#ff6b6b;font-weight:700;font-size:13px;display:none;margin-bottom:10px;"></div>
+      <button class="btn-primary" onclick="verifyStuPostId()">Continue &rarr;</button>
+    </div>`;
+}
+
+function verifyStuPostId() {
+  const inp = document.getElementById('stu-post-id-input');
+  const err = document.getElementById('stu-post-id-error');
+  const val = inp.value.trim();
+  if (!/^STU-\d{3}$/.test(val)) {
+    err.textContent = 'Please enter a valid ID (e.g. STU-001).';
+    err.style.display = 'block';
+    return;
+  }
+  respondentId = val;
+  renderStuPostForm();
+}
+
+function renderStuPostForm() {
+  step = 'stu-post-form';
+  content.className = 'survey-content active';
+  let html = `<div class="progress"><div class="step active">Step 1 of 2</div><div class="step">Step 2 of 2</div></div>`;
+  html += `<span class="id-badge">${respondentId}</span>`;
+
+  html += `<div class="form-section-h">Section A</div>`;
+  html += `<div class="form-section-sub">HOW I FEEL NOW (after today)</div>`;
+  html += buildLikertTable('stu-post-a', STU_LIKERT);
+
+  html += `<div class="form-section-h">Section B</div>`;
+  html += `<div class="form-section-sub">Which session did you enjoy most? (tick ONE)</div>`;
+  html += buildRadioGroup('stu-best-session', BEST_SESSIONS, true);
+  html += `<div class="form-section-sub">Which breakout track did you attend? (tick ONE)</div>`;
+  html += buildRadioGroup('stu-breakout', BREAKOUT_TRACKS, false);
+  html += `<div class="form-section-sub">How would you rate today overall?</div>`;
+  html += buildStarRating('stu-rating');
+
+  html += `<div class="form-section-h">Section C</div>`;
+  html += `<div class="form-section-sub">After today, I plan to: (tick ALL that apply)</div>`;
+  html += `<div class="check-group">`;
+  html += buildCheckboxes('stu-action', STU_NEXT_ACTIONS, true);
+  html += `<div class="check-item"><input type="checkbox" id="stu-action-none" value="Not sure yet"><label for="stu-action-none">Not sure yet</label></div>`;
+  html += `</div>`;
+  html += `<div class="form-section-sub">What is ONE thing you will do differently after today?</div>`;
+  html += `<textarea class="field" id="stu-post-diff" placeholder="Write your answer here..." style="min-height:80px;"></textarea>`;
+  html += `<div class="form-section-sub">What is one skill you still wish you could learn?</div>`;
+  html += `<textarea class="field" id="stu-post-skill" placeholder="Write your answer here..." style="min-height:80px;"></textarea>`;
+
+  html += `<div class="btn-row"><button class="btn-primary" onclick="submitStuPost()">Submit Post-Event Survey</button></div>`;
+  html += `<div id="stu-post-error" style="color:#ff6b6b;font-weight:700;font-size:13px;text-align:center;margin-top:10px;display:none;"></div>`;
+
+  content.innerHTML = html;
+  attachOtherToggles();
+}
+
+async function submitStuPost() {
+  const err = document.getElementById('stu-post-error');
+  err.style.display = 'none';
+  const likert = getLikertValues('stu-post-a');
+  const bestEl = document.querySelector('input[name="stu-best-session"]:checked');
+  let bestSession = '';
+  if (bestEl) {
+    bestSession = bestEl.dataset.other === 'true'
+      ? (document.getElementById('stu-best-session-other-input')?.value.trim() || bestEl.value)
+      : bestEl.value;
+  }
+  const breakoutEl = document.querySelector('input[name="stu-breakout"]:checked');
+  const breakoutTrack = breakoutEl ? breakoutEl.value : '';
+  const overallRating = document.getElementById('stu-rating-value')?.value || '';
+  const nextActions = getCheckedValues('stu-action');
+  const doDifferently = document.getElementById('stu-post-diff').value.trim();
+  const skillToLearn = document.getElementById('stu-post-skill').value.trim();
+
+  const btn = document.querySelector('#survey-content .btn-primary');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        formType: 'stu-post', timestamp: new Date().toISOString(),
+        respondentId, ...likert, bestSession, breakoutTrack, overallRating,
+        nextActions, doDifferently, skillToLearn
+      })
+    });
+    content.innerHTML = `
+      <div class="section-card thank-you" style="background:#F5C400;">
+        <span class="icon" style="font-size:48px;">🎉</span>
+        <h3>Thank you!</h3>
+        <p>Your feedback means a lot. Safe travels home and see you at the next TechSpark!</p>
+        <button class="btn-secondary" onclick="resetAll()">Back to start</button>
+      </div>`;
+    step = 'stu-post-thanks';
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Submit Post-Event Survey';
+    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.style.display = 'block';
+  }
+}
+
+// ---- HELPERS ----
+function buildRadioGroup(name, items, hasOther) {
+  let html = '<div class="radio-group">';
+  items.forEach((item, i) => {
+    const id = `${name}-${i}`;
+    html += `<div class="radio-item"><input type="radio" name="${name}" value="${item}" id="${id}"><label for="${id}">${item}</label></div>`;
+  });
+  if (hasOther) {
+    const oid = `${name}-other`;
+    html += `<div class="radio-item"><input type="radio" name="${name}" value="__other" id="${oid}" data-other="true"><label for="${oid}">Other</label></div>`;
+    html += `<div class="other-input-wrapper" id="${oid}-wrapper"><input class="field" type="text" placeholder="Please specify..." id="${oid}-input"></div>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function buildStarRating(prefix) {
+  let html = `<div class="star-rating" id="${prefix}-stars">`;
+  for (let i = 1; i <= 5; i++) {
+    html += `<span class="star" data-value="${i}" onclick="rateStar('${prefix}', ${i})">★</span>`;
+  }
+  html += `</div>`;
+  html += `<div class="star-labels"><span>Very Poor</span><span>Poor</span><span>Average</span><span>Good</span><span>Excellent</span></div>`;
+  html += `<input type="hidden" id="${prefix}-value" value="">`;
+  return html;
+}
+
+function rateStar(prefix, val) {
+  const stars = document.querySelectorAll(`#${prefix}-stars .star`);
+  stars.forEach((s, i) => s.classList.toggle('filled', i < val));
+  document.getElementById(`${prefix}-value`).value = val;
+}
+
+function attachOtherToggles() {
+  document.querySelectorAll('input[data-other="true"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      const wrapper = document.getElementById(this.id + '-wrapper');
+      if (wrapper) wrapper.classList.toggle('open', this.checked);
+    });
+  });
+}
+
+function resetAll() {
+  role = null;
+  step = 'select';
+  respondentId = null;
+  content.className = 'survey-content';
+  content.innerHTML = '';
+  roleCards.forEach(r => r.classList.remove('selected'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
