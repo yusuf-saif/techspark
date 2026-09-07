@@ -527,9 +527,8 @@
     regSubmitBtn.textContent = 'Registering...';
 
     try {
-      await fetch(APPS_SCRIPT_URL, {
+      const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({
           formType: "registration",
@@ -540,12 +539,15 @@
           phone
         })
       });
+      if (!res.ok) throw new Error('Server error');
+      const data = await res.json();
+      if (data.result !== 'success') throw new Error(data.message || 'Submission failed');
       regForm.style.display = 'none';
       thankYouCard.style.display = 'block';
     } catch (err) {
       regSubmitBtn.disabled = false;
       regSubmitBtn.textContent = 'Register now';
-      regError.textContent = 'Submission failed. Check connection or call 0708 505 2329.';
+      regError.textContent = 'Submission failed: ' + (err.message || 'Check connection or call 0708 505 2329.');
       regError.style.display = 'block';
     }
   });

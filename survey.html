@@ -503,8 +503,8 @@ async function submitPre() {
   btn.textContent = 'Submitting...';
 
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST', mode: 'no-cors',
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({
         formType: 'tch-pre', timestamp: new Date().toISOString(),
@@ -512,6 +512,9 @@ async function submitPre() {
         ...likert, challenges, support, hope
       })
     });
+    if (!res.ok) throw new Error('Server error');
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error(data.message || 'Submission failed');
     content.innerHTML = `
       <div class="section-card thank-you">
         <span class="icon" style="font-size:48px;">✅</span>
@@ -523,29 +526,13 @@ async function submitPre() {
   } catch (e) {
     btn.disabled = false;
     btn.textContent = 'Submit Pre-Event Survey';
-    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.textContent = 'Submission failed: ' + (e.message || 'check your connection and try again.');
     err.style.display = 'block';
   }
 }
 
 // ---- POST-EVENT ----
 function startPostEvent() {
-  const now = new Date();
-  const watTime = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lagos'}));
-  const unlocked = watTime.getHours() >= 12;
-
-  if (!unlocked) {
-    step = 'tch-post-locked';
-    content.className = 'survey-content active';
-    content.innerHTML = `
-      <div class="section-card locked">
-        <span class="icon">🔒</span>
-        <h3>Opens at 12:00 PM</h3>
-        <p>The post-event survey unlocks at 12:00 PM WAT. Please complete your pre-event survey first.</p>
-      </div>`;
-    return;
-  }
-
   step = 'tch-post-id';
   content.className = 'survey-content active';
   content.innerHTML = `
@@ -664,8 +651,8 @@ async function submitPost() {
   btn.textContent = 'Submitting...';
 
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST', mode: 'no-cors',
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({
         formType: 'tch-post', timestamp: new Date().toISOString(),
@@ -675,6 +662,9 @@ async function submitPost() {
         networkName, networkPhone, networkSchool
       })
     });
+    if (!res.ok) throw new Error('Server error');
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error(data.message || 'Submission failed');
     content.innerHTML = `
       <div class="section-card thank-you">
         <span class="icon" style="font-size:48px;">🎉</span>
@@ -686,7 +676,7 @@ async function submitPost() {
   } catch (e) {
     btn.disabled = false;
     btn.textContent = 'Submit Post-Event Survey';
-    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.textContent = 'Submission failed: ' + (e.message || 'check your connection and try again.');
     err.style.display = 'block';
   }
 }
@@ -825,8 +815,8 @@ async function submitStuPre() {
   btn.textContent = 'Submitting...';
 
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST', mode: 'no-cors',
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({
         formType: 'stu-pre', timestamp: new Date().toISOString(),
@@ -836,6 +826,9 @@ async function submitStuPre() {
         hope
       })
     });
+    if (!res.ok) throw new Error('Server error');
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error(data.message || 'Submission failed');
     content.innerHTML = `
       <div class="section-card thank-you" style="background:#F5C400;">
         <span class="icon" style="font-size:48px;">✓</span>
@@ -847,29 +840,13 @@ async function submitStuPre() {
   } catch (e) {
     btn.disabled = false;
     btn.textContent = 'Submit Pre-Event Survey';
-    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.textContent = 'Submission failed: ' + (e.message || 'check your connection and try again.');
     err.style.display = 'block';
   }
 }
 
 // ---- STUDENT POST-EVENT ----
 function startStuPostEvent() {
-  const now = new Date();
-  const watTime = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lagos'}));
-  const unlocked = watTime.getHours() >= 12;
-
-  if (!unlocked) {
-    step = 'stu-post-locked';
-    content.className = 'survey-content active';
-    content.innerHTML = `
-      <div class="section-card locked">
-        <span class="icon">🔒</span>
-        <h3>Opens at 12:00 PM</h3>
-        <p>The post-event survey unlocks at 12:00 PM. Please complete your pre-event survey first.</p>
-      </div>`;
-    return;
-  }
-
   step = 'stu-post-id';
   content.className = 'survey-content active';
   content.innerHTML = `
@@ -954,8 +931,8 @@ async function submitStuPost() {
   btn.textContent = 'Submitting...';
 
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST', mode: 'no-cors',
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({
         formType: 'stu-post', timestamp: new Date().toISOString(),
@@ -963,6 +940,9 @@ async function submitStuPost() {
         nextActions, doDifferently, skillToLearn
       })
     });
+    if (!res.ok) throw new Error('Server error');
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error(data.message || 'Submission failed');
     content.innerHTML = `
       <div class="section-card thank-you" style="background:#F5C400;">
         <span class="icon" style="font-size:48px;">🎉</span>
@@ -974,7 +954,7 @@ async function submitStuPost() {
   } catch (e) {
     btn.disabled = false;
     btn.textContent = 'Submit Post-Event Survey';
-    err.textContent = 'Submission failed. Check your connection and try again.';
+    err.textContent = 'Submission failed: ' + (e.message || 'check your connection and try again.');
     err.style.display = 'block';
   }
 }

@@ -41,11 +41,52 @@ function respond(result, message) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+const SPREADSHEET_ID = "1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI";
+
+const SHEETS = {
+  "Registrations": [
+    "Timestamp","Full Name","School","Role","Phone Number"
+  ],
+  "TCH-PRE": [
+    "Timestamp","Respondent ID","Full Name","School",
+    "Subjects Taught","Years Teaching",
+    "A1","A2","A3","A4","A5",
+    "Challenges","Support Needed","Hope/Takeaway"
+  ],
+  "TCH-POST": [
+    "Timestamp","Respondent ID",
+    "A1","A2","A3","A4","A5",
+    "Expectations Met","Most Valuable",
+    "Next Actions","Recommend","Improvement Suggestions",
+    "Network Name","Network Phone","Network School"
+  ],
+  "STU-PRE": [
+    "Timestamp","Respondent ID","First Name","School",
+    "Class/Year","Gender","Attended Before",
+    "A1","A2","A3","A4","A5",
+    "Tech Interest","Barriers","Hope/Expectation"
+  ],
+  "STU-POST": [
+    "Timestamp","Respondent ID",
+    "A1","A2","A3","A4","A5",
+    "Best Session","Breakout Track","Overall Rating",
+    "Next Actions","Do Differently","Skill To Learn"
+  ]
+};
+
+function getSheet(name) {
+  const wb = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = wb.getSheetByName(name);
+  if (!sheet) {
+    sheet = wb.insertSheet(name);
+    const headers = SHEETS[name] || [];
+    if (headers.length) sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  }
+  return sheet;
+}
+
 function handleRegistration(data) {
-  const sheet = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI")
-    .getSheetByName("Registrations");
-  sheet.appendRow([
+  getSheet("Registrations").appendRow([
     data.timestamp, data.fullName, data.school,
     data.role, data.phone
   ]);
@@ -53,10 +94,7 @@ function handleRegistration(data) {
 }
 
 function handleTchPre(data) {
-  const sheet = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI")
-    .getSheetByName("TCH-PRE");
-  sheet.appendRow([
+  getSheet("TCH-PRE").appendRow([
     data.timestamp,
     data.respondentId,
     data.fullName,
@@ -72,10 +110,7 @@ function handleTchPre(data) {
 }
 
 function handleTchPost(data) {
-  const sheet = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI")
-    .getSheetByName("TCH-POST");
-  sheet.appendRow([
+  getSheet("TCH-POST").appendRow([
     data.timestamp,
     data.respondentId,
     data.a1, data.a2, data.a3, data.a4, data.a5,
@@ -92,10 +127,7 @@ function handleTchPost(data) {
 }
 
 function handleStuPre(data) {
-  const sheet = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI")
-    .getSheetByName("STU-PRE");
-  sheet.appendRow([
+  getSheet("STU-PRE").appendRow([
     data.timestamp,
     data.respondentId,
     data.firstName,
@@ -112,10 +144,7 @@ function handleStuPre(data) {
 }
 
 function handleStuPost(data) {
-  const sheet = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI")
-    .getSheetByName("STU-POST");
-  sheet.appendRow([
+  getSheet("STU-POST").appendRow([
     data.timestamp,
     data.respondentId,
     data.a1, data.a2, data.a3, data.a4, data.a5,
@@ -131,55 +160,12 @@ function handleStuPost(data) {
 
 function setupHeaders() {
   // Run this once manually to add column headers to your sheet
-  const sheet = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI")
-    .getActiveSheet();
-  sheet.getRange(1, 1, 1, 5).setValues([[
-    "Timestamp", "Full Name", "School", "Role", "Phone Number"
-  ]]);
+  getSheet("Registrations");
 }
 
 function setupAllSheets() {
   // Run once manually to create all tabs with headers
-  const wb = SpreadsheetApp
-    .openById("1hcuZpx5pYuWHYyvz9yzmSXGGv-blJiPMCH8zHgDBtBI");
-
-  const sheets = {
-    "Registrations": [
-      "Timestamp","Full Name","School","Role","Phone Number"
-    ],
-    "TCH-PRE": [
-      "Timestamp","Respondent ID","Full Name","School",
-      "Subjects Taught","Years Teaching",
-      "A1","A2","A3","A4","A5",
-      "Challenges","Support Needed","Hope/Takeaway"
-    ],
-    "TCH-POST": [
-      "Timestamp","Respondent ID",
-      "A1","A2","A3","A4","A5",
-      "Expectations Met","Most Valuable",
-      "Next Actions","Recommend","Improvement Suggestions",
-      "Network Name","Network Phone","Network School"
-    ],
-    "STU-PRE": [
-      "Timestamp","Respondent ID","First Name","School",
-      "Class/Year","Gender","Attended Before",
-      "A1","A2","A3","A4","A5",
-      "Tech Interest","Barriers","Hope/Expectation"
-    ],
-    "STU-POST": [
-      "Timestamp","Respondent ID",
-      "A1","A2","A3","A4","A5",
-      "Best Session","Breakout Track","Overall Rating",
-      "Next Actions","Do Differently","Skill To Learn"
-    ]
-  };
-
-  Object.entries(sheets).forEach(([name, headers]) => {
-    let sheet = wb.getSheetByName(name);
-    if (!sheet) sheet = wb.insertSheet(name);
-    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-  });
+  Object.keys(SHEETS).forEach(name => getSheet(name));
 }
 
 /*
